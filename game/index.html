@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
+<title>Ember Circuit — Top-Down Arcade Racer</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Ember Circuit: a top-down arcade racer. Drive with arrow keys or WASD."></canvas>
+
+<!-- Top bar: lap, position, speed, times. Stays off the road. -->
+<header id="hud" class="hidden">
+  <div class="hud-group">
+    <span id="hud-lap" class="hud-big">LAP 1/3</span>
+    <span id="hud-pos" class="hud-big">P6/6</span>
+  </div>
+  <div class="hud-group hud-centre">
+    <span id="hud-time">00:00.000</span>
+    <span class="hud-label">BEST <span id="hud-best">--:--.---</span></span>
+  </div>
+  <div class="hud-group hud-right">
+    <span id="hud-offtrack" class="hud-warn hidden">OFF TRACK</span>
+    <span class="hud-speed"><span id="hud-speed">0</span><span class="hud-unit"> km/h</span></span>
+  </div>
+</header>
+
+<canvas id="minimap" class="hidden" width="190" height="132" aria-hidden="true"></canvas>
+
+<!-- Countdown lights -->
+<div id="lights" class="hidden" aria-hidden="true">
+  <span class="light"></span><span class="light"></span><span class="light"></span>
+</div>
+
+<div id="message" class="hidden"></div>
+
+<!-- Title screen -->
+<section id="screen-title" class="screen">
+  <h1>EMBER CIRCUIT</h1>
+  <p class="tagline">Six cars. Three laps. One very tight hairpin.</p>
+  <p class="blurb">Brake early for the hairpin, carry speed through the S-curves,
+  and come through the field from the back of the grid.</p>
+  <div id="car-picker" role="group" aria-label="Choose your car"></div>
+  <button id="btn-start" class="primary" type="button">START RACE</button>
+  <p class="controls">Drive: <b>↑ ↓ ← →</b> or <b>W A S D</b> &nbsp;·&nbsp; Pause: <b>P</b> &nbsp;·&nbsp;
+  Restart: <b>R</b> &nbsp;·&nbsp; Sound: <b>M</b> &nbsp;·&nbsp; <span id="title-best"></span></p>
+</section>
+
+<!-- Results screen -->
+<section id="screen-results" class="screen hidden">
+  <h1 id="results-title">Race over</h1>
+  <table id="results-table">
+    <thead><tr><th>Pos</th><th>Driver</th><th>Total</th><th>Best lap</th></tr></thead>
+    <tbody id="results-body"></tbody>
+  </table>
+  <p id="results-best" class="results-best"></p>
+  <div class="row">
+    <button id="btn-again" class="primary" type="button">RACE AGAIN</button>
+    <button id="btn-change-car" type="button">CHANGE CAR</button>
+  </div>
+</section>
+
+<!-- Pause screen -->
+<section id="screen-pause" class="screen hidden">
+  <h1>PAUSED</h1>
+  <div class="row">
+    <button id="btn-resume" class="primary" type="button">RESUME</button>
+    <button id="btn-restart-pause" type="button">RESTART</button>
+    <button id="btn-quit-pause" type="button">QUIT TO TITLE</button>
+  </div>
+</section>
+
+<button id="btn-mute" type="button">Sound on</button>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+/* Ember Circuit — interface styling. The game canvas is full-screen
+   underneath; everything here floats above it and stays off the road. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #1c2b1a;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f5f0e6;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.hidden { display: none !important; }
+
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --- top bar --- */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 18px;
+  background: linear-gradient(rgba(8, 12, 8, 0.72), rgba(8, 12, 8, 0));
+  pointer-events: none;
+  z-index: 5;
+}
+
+.hud-group { display: flex; align-items: baseline; gap: 18px; }
+.hud-centre { flex-direction: column; align-items: center; gap: 0; }
+.hud-right { align-items: baseline; }
+
+.hud-big {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+#hud-time {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hud-label {
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  opacity: 0.85;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hud-speed {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.hud-unit { font-size: 14px; font-weight: 600; opacity: 0.85; }
+
+.hud-warn {
+  color: #ffb347;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  animation: blink 0.5s steps(2) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0.25; } }
+
+/* --- minimap --- */
+#minimap {
+  position: fixed;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+}
+
+/* --- countdown lights --- */
+#lights {
+  position: fixed;
+  left: 50%;
+  top: 26%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 22px;
+  z-index: 6;
+}
+
+#lights .light {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #2a1214;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.35);
+}
+
+#lights .light.on {
+  background: #ff2d2d;
+  box-shadow: 0 0 26px 6px rgba(255, 45, 45, 0.75);
+}
+
+#lights .light.go {
+  background: #2ed573;
+  box-shadow: 0 0 26px 6px rgba(46, 213, 115, 0.75);
+}
+
+/* --- centre message (LAP 2 / FINAL LAP / GO!) --- */
+#message {
+  position: fixed;
+  left: 50%;
+  top: 40%;
+  transform: translateX(-50%);
+  font-size: 54px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* --- screens --- */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(8, 14, 8, 0.66);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+}
+
+.screen h1 {
+  margin: 0;
+  font-size: 58px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #ffb347;
+  text-shadow: 0 4px 0 #7a2d12, 0 8px 24px rgba(0, 0, 0, 0.8);
+}
+
+.tagline { margin: 0; font-size: 20px; font-weight: 600; }
+.blurb { margin: 0; max-width: 560px; opacity: 0.9; line-height: 1.5; }
+.controls { margin: 6px 0 0; font-size: 14px; opacity: 0.85; }
+.results-best { font-size: 17px; font-weight: 700; color: #ffd32a; }
+
+#car-picker {
+  display: flex;
+  gap: 14px;
+  margin: 8px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.car-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 210px;
+  padding: 14px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.18);
+  border-radius: 12px;
+  color: #f5f0e6;
+  cursor: pointer;
+  font: inherit;
+}
+
+.car-card:hover { border-color: rgba(255, 255, 255, 0.5); }
+.car-card.selected {
+  border-color: #ffb347;
+  background: rgba(255, 179, 71, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 179, 71, 0.35);
+}
+
+.car-swatch {
+  width: 64px;
+  height: 26px;
+  border-radius: 13px 4px 4px 13px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.car-name { font-size: 19px; font-weight: 800; }
+.car-blurb { font-size: 13px; opacity: 0.9; line-height: 1.35; }
+.car-stats { font-size: 13px; color: #ffd32a; letter-spacing: 0.03em; }
+
+button {
+  font: inherit;
+  color: #f5f0e6;
+  background: rgba(255, 255, 255, 0.12);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 11px 22px;
+  cursor: pointer;
+}
+
+button:hover { background: rgba(255, 255, 255, 0.22); }
+
+button.primary {
+  background: #e84118;
+  border-color: #ff7f50;
+  font-weight: 800;
+  font-size: 18px;
+  padding: 13px 34px;
+  letter-spacing: 0.04em;
+}
+
+button.primary:hover { background: #ff5a2a; }
+
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+#results-table {
+  border-collapse: collapse;
+  min-width: 520px;
+  font-size: 17px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#results-table th, #results-table td {
+  padding: 9px 16px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+#results-table th {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+
+#results-table tr.me td { background: rgba(255, 179, 71, 0.22); font-weight: 700; }
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: -1px;
+}
+
+#btn-mute {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 11;
+  padding: 8px 14px;
+  font-size: 14px;
+}
